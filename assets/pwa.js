@@ -2,7 +2,10 @@
 function show(t){[].forEach.call(document.querySelectorAll('.offstate'),function(e){e.textContent=t})}
 var buttons=[].slice.call(document.querySelectorAll('[data-sync]'));
 function noButtons(){buttons.forEach(function(b){b.hidden=true})}
-if(location.protocol==='file:'){noButtons();show('Version ouverte depuis un fichier de l’appareil : la lecture ne demande pas Internet.')}
+var APP=!!window.Capacitor||/; wv\)/.test(navigator.userAgent);
+if(APP){noButtons();show('✓ Version application : tous les fichiers sont intégrés, aucune connexion nécessaire.');
+ if('serviceWorker' in navigator)navigator.serviceWorker.getRegistrations().then(function(l){l.forEach(function(r){r.unregister()})}).catch(function(){})}
+else if(location.protocol==='file:'){noButtons();show('Version ouverte depuis un fichier de l’appareil : la lecture ne demande pas Internet.')}
 else if(!('serviceWorker' in navigator)){noButtons();show(window.isSecureContext?'⚠ Ce navigateur ne permet pas la lecture hors connexion. Ouvrez l’adresse dans Chrome ou Safari, hors navigation privée.':'⚠ Hors connexion impossible : l’adresse doit commencer par https://')}
 else{
  var asked=false;
